@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import AddAgentDialog from "@/components/AddAgentDialog";
+
 import { Card, CardContent } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -78,10 +78,9 @@ export default function Agents() {
           <h1 className="text-4xl md:text-5xl font-bold mb-4">
             Our Expert Agents
           </h1>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto mb-6">
+          <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
             Meet our experienced team of real estate professionals dedicated to helping you achieve your property goals across India. Each agent brings specialized expertise and local market knowledge.
           </p>
-          <AddAgentDialog onAgentAdded={fetchAgents} />
         </div>
 
         {/* Stats Section */}

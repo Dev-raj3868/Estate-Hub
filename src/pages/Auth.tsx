@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -12,7 +12,7 @@ import { Loader2 } from "lucide-react";
 
 export default function Auth() {
   const [isLoading, setIsLoading] = useState(false);
-  const { signIn, signUp, user } = useAuth();
+  const { signIn, signUp, user, userRole } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -24,10 +24,18 @@ export default function Auth() {
     role: "agent"
   });
 
-  if (user) {
-    navigate("/");
-    return null;
-  }
+  // Redirect logged-in users based on their role
+  useEffect(() => {
+    if (user && userRole) {
+      if (userRole === 'agent') {
+        navigate("/agent-dashboard");
+      } else if (userRole === 'company') {
+        navigate("/company-dashboard");
+      } else {
+        navigate("/");
+      }
+    }
+  }, [user, userRole, navigate]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -43,7 +51,7 @@ export default function Auth() {
       });
     } else {
       toast({ title: "Welcome back!" });
-      navigate("/");
+      // Redirect will be handled by useEffect when userRole is available
     }
     
     setIsLoading(false);
