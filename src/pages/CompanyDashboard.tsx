@@ -21,6 +21,9 @@ import ManageAgents from "@/components/company/ManageAgents";
 import VerifyListings from "@/components/company/VerifyListings";
 import CompanyAnalytics from "@/components/company/CompanyAnalytics";
 import ProfileSettings from "@/components/agent/ProfileSettings";
+import CompanyOverview from "@/components/company/CompanyOverview";
+import PropertyManagement from "@/components/company/PropertyManagement";
+import Reports from "@/components/company/Reports";
 
 export default function CompanyDashboard() {
   const { user, signOut } = useAuth();
@@ -39,10 +42,9 @@ export default function CompanyDashboard() {
   const navItems = [
     { id: "overview", title: "Overview", icon: Home },
     { id: "analytics", title: "Analytics", icon: TrendingUp },
-    { id: "agents", title: "Manage Agents", icon: Users },
-    { id: "verify", title: "Verify Listings", icon: Eye },
-    { id: "profile", title: "Profile", icon: User },
-    { id: "settings", title: "Settings", icon: Settings },
+    { id: "agents", title: "Agent Management", icon: Users },
+    { id: "properties", title: "Property Management", icon: Eye },
+    { id: "reports", title: "Reports", icon: Settings },
   ];
 
   if (loading) {
@@ -57,44 +59,14 @@ export default function CompanyDashboard() {
     switch (activeView) {
       case "agents":
         return <ManageAgents />;
-      case "verify":
-        return <VerifyListings />;
+      case "properties":
+        return <PropertyManagement />;
       case "analytics":
         return <CompanyAnalytics />;
-      case "profile":
-      case "settings":
-        return <ProfileSettings />;
+      case "reports":
+        return <Reports />;
       default:
-        return (
-          <div className="space-y-6">
-            <Card>
-              <CardContent className="p-6">
-                <h3 className="text-2xl font-bold mb-4">Company Dashboard</h3>
-                <p className="text-muted-foreground mb-6">
-                  Manage your real estate company, agents, and property listings.
-                </p>
-                <div className="grid md:grid-cols-2 gap-4">
-                  <Button onClick={() => setActiveView("agents")} className="h-20">
-                    <Users className="mr-2" />
-                    Manage Agents
-                  </Button>
-                  <Button onClick={() => setActiveView("verify")} className="h-20">
-                    <Eye className="mr-2" />
-                    Verify Listings
-                  </Button>
-                  <Button onClick={() => setActiveView("analytics")} className="h-20">
-                    <TrendingUp className="mr-2" />
-                    View Analytics
-                  </Button>
-                  <Button onClick={() => setActiveView("settings")} className="h-20">
-                    <Settings className="mr-2" />
-                    Company Settings
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        );
+        return <CompanyOverview />;
     }
   };
 

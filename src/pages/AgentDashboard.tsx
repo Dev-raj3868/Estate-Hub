@@ -20,6 +20,9 @@ import ProfileSettings from "@/components/agent/ProfileSettings";
 import ManageListings from "@/components/agent/ManageListings";
 import ManageLeads from "@/components/agent/ManageLeads";
 import Analytics from "@/components/agent/Analytics";
+import AgentOverview from "@/components/agent/AgentOverview";
+import CustomerEnquiries from "@/components/agent/CustomerEnquiries";
+import VisitRequests from "@/components/agent/VisitRequests";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
@@ -54,10 +57,9 @@ export default function AgentDashboard() {
   const navItems = [
     { id: "overview", title: "Overview", icon: Home },
     { id: "listings", title: "My Listings", icon: ListOrdered },
-    { id: "leads", title: "Manage Leads", icon: Target },
-    { id: "analytics", title: "Analytics", icon: TrendingUp },
+    { id: "enquiries", title: "Customer Enquiries", icon: Target },
+    { id: "visits", title: "Visit Requests", icon: Target },
     { id: "profile", title: "Profile", icon: User },
-    { id: "settings", title: "Settings", icon: Settings },
   ];
 
   if (loading) {
@@ -71,45 +73,15 @@ export default function AgentDashboard() {
   const renderContent = () => {
     switch (activeView) {
       case "profile":
-      case "settings":
         return <ProfileSettings />;
       case "listings":
         return <ManageListings />;
-      case "leads":
-        return <ManageLeads />;
-      case "analytics":
-        return <Analytics />;
+      case "enquiries":
+        return <CustomerEnquiries />;
+      case "visits":
+        return <VisitRequests />;
       default:
-        return (
-          <div className="space-y-6">
-            <Card>
-              <CardContent className="p-6">
-                <h3 className="text-2xl font-bold mb-4">Welcome back, {profile?.full_name || "Agent"}!</h3>
-                <p className="text-muted-foreground mb-6">
-                  Manage your properties, track leads, and monitor your performance.
-                </p>
-                <div className="grid md:grid-cols-2 gap-4">
-                  <Button onClick={() => setActiveView("listings")} className="h-20">
-                    <ListOrdered className="mr-2" />
-                    Manage Listings
-                  </Button>
-                  <Button onClick={() => setActiveView("leads")} className="h-20">
-                    <Target className="mr-2" />
-                    View Leads
-                  </Button>
-                  <Button onClick={() => setActiveView("analytics")} className="h-20">
-                    <TrendingUp className="mr-2" />
-                    Analytics
-                  </Button>
-                  <Button onClick={() => setActiveView("profile")} className="h-20">
-                    <User className="mr-2" />
-                    Profile Settings
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        );
+        return <AgentOverview />;
     }
   };
 
